@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <title>Загрузка файлов</title>
+    <style>
+        body { font-family: sans-serif; max-width: 640px; margin: 40px auto; }
+        .flask { padding: 10px; background: #e6f7e6; border: 1px solid #3c3; margin-bottom: 12px; }
+        .error { background: #fdecea; border-color: #c33; }
+        ul { padding-left: 18px; }
+    </style>
+</head>
+<body>
+    <h1>Загрузка .txt файлов</h1>
+
+    {% with message = get_flashed_messages() %}
+        {% if messages %}
+            {% for m in messages %}
+                <div class="flash">{{ m }}</div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <form method="post" enctype="multipart/form-data">
+        <input type="file" name="file" accept=".txt">
+        <button type="submit">Загрузить</button>
+    </form>
+
+    <h2>Загруженные файлы</h2>
+    {% if uploaded %}
+        <ul>
+            {% for f in uploaded %}
+                <li>{{ f }}</li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>Пока ничего не загружено</p>
+    {% endif %}
+</body>
+</html>
